@@ -39,7 +39,8 @@
           "cameraPermission": "La app necesita acceso a la cámara para tomar fotos de los platillos.",
           "photosPermission": "La app necesita acceso a la galería para seleccionar fotos de los platillos."
         }
-      ]
+      ],
+      "expo-font"
     ]
   }
 }
