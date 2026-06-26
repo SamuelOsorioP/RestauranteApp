@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mapa del Restaurante</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #1A1A2E;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+    }
+    /* Estilo personalizado para el popup */
+    .custom-popup .leaflet-popup-content-wrapper {
+      background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+      color: #fff;
+      border-radius: 12px;
+      border: 1px solid #FF6B35;
+      box-shadow: 0 8px 32px rgba(255, 107, 53, 0.3);
+    }
+    .custom-popup .leaflet-popup-tip {
+      background: #16213E;
+      border: 1px solid #FF6B35;
+    }
+    .custom-popup .leaflet-popup-content {
+      margin: 12px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .popup-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FF6B35;
+      margin-bottom: 6px;
+    }
+    .popup-address {
+      font-size: 13px;
+      color: #ccc;
+      margin-bottom: 4px;
+    }
+    .popup-hours {
+      font-size: 12px;
+      color: #999;
+    }
+    .popup-rating {
+      font-size: 14px;
+      color: #FFD700;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    // ─── Coordenadas del restaurante ────────────────────────
+    // Ubicación: Cartago, Valle del Cauca, Colombia
+    var restaurantLat = 4.7461;
+    var restaurantLng = -75.9116;
+
+    // Crear el mapa
+    var map = L.map('map', {
+      zoomControl: true,
+      attributionControl: true,
+    }).setView([restaurantLat, restaurantLng], 16);
+
+    // Capa de tiles de OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
+    }).addTo(map);
+
+    // Icono personalizado para el marcador del restaurante
+    var restaurantIcon = L.divIcon({
+      html: '<div style="font-size: 32px; text-shadow: 0 2px 8px rgba(0,0,0,0.5);">🍽️</div>',
+      iconSize: [40, 40],
+      iconAnchor: [20, 40],
+      popupAnchor: [0, -40],
+      className: 'custom-marker',
+    });
+
+    // Marcador del restaurante
+    var marker = L.marker([restaurantLat, restaurantLng], {
+      icon: restaurantIcon,
+    }).addTo(map);
+
+    // Popup con información
+    marker.bindPopup(
+      '<div class="popup-title">🍽️ Sabor Colombiano</div>' +
+      '<div class="popup-address">📍 Cartago, Valle del Cauca</div>' +
+      '<div class="popup-hours">🕐 Lun-Sáb: 11:00 AM - 10:00 PM</div>' +
+      '<div class="popup-rating">⭐⭐⭐⭐⭐ 4.8/5</div>',
+      { className: 'custom-popup', maxWidth: 250 }
+    ).openPopup();
+
+    // Círculo decorativo alrededor del restaurante
+    L.circle([restaurantLat, restaurantLng], {
+      color: '#FF6B35',
+      fillColor: '#FF6B35',
+      fillOpacity: 0.1,
+      radius: 200,
+      weight: 2,
+      dashArray: '5, 10',
+    }).addTo(map);
+  </script>
+</body>
+</html>
